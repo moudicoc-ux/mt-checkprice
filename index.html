@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FEE8D1">
+<meta name="robots" content="noindex, nofollow">
+<title>ModaTrades · Check Price</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PIN screen -->
+<section id="lock" class="screen" hidden>
+  <div class="lock-card">
+    <img src="img/brothers.webp" alt="" class="lock-logo">
+    <img src="img/lettering.webp" alt="ModaTrades" class="lock-word">
+    <h1>Check Price</h1>
+    <p class="muted">Enter the shop PIN · أدخل الرمز</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••">
+    <button id="pinBtn" class="btn primary wide">Unlock</button>
+    <p id="pinMsg" class="err"></p>
+  </div>
+</section>
+
+<!-- Main -->
+<section id="main" class="screen" hidden>
+  <header class="top">
+    <img src="img/brothers.webp" alt="" class="top-logo">
+    <div class="top-mid">
+      <img src="img/lettering.webp" alt="ModaTrades" class="top-word">
+      <div class="top-sub">Check Price · فحص السعر</div>
+    </div>
+    <button id="gear" class="icon-btn" aria-label="Settings">⚙</button>
+  </header>
+
+  <div class="status" id="status"></div>
+
+  <form id="searchForm" class="search" autocomplete="off">
+    <input id="q" type="text" enterkeyhint="search" autocapitalize="characters" spellcheck="false"
+           placeholder="Item number, barcode or name · رقم الصنف أو الباركود">
+    <button type="button" id="clearBtn" class="clear" aria-label="Clear">×</button>
+    <div class="search-btns">
+      <button type="submit" class="btn primary">Search</button>
+      <button type="button" id="scanBtn" class="btn gold">▣ Scan</button>
+    </div>
+  </form>
+
+  <div id="results"></div>
+</section>
+
+<!-- Camera -->
+<div id="camWrap" class="cam" hidden>
+  <div class="cam-box"><div id="reader"></div></div>
+  <p class="cam-hint">Point the camera at the barcode · وجّه الكاميرا عالباركود</p>
+  <button id="camClose" class="btn wide">Close · إغلاق</button>
+</div>
+
+<!-- Settings -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <h2>Settings</h2>
+    <label class="row"><span>Show stock quantity</span><input type="checkbox" id="optStock"></label>
+    <label class="row"><span>Beep on scan</span><input type="checkbox" id="optBeep"></label>
+    <div class="row"><span>Data updated</span><b id="setUpdated">–</b></div>
+    <div class="row"><span>Items</span><b id="setCount">–</b></div>
+    <button id="refreshBtn" class="btn wide">↻ Refresh data now</button>
+    <button id="lockBtn" class="btn wide">Lock this tablet (forget PIN)</button>
+    <button id="sheetClose" class="btn primary wide">Done</button>
+  </div>
+</div>
+
+<script src="vendor/html5-qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
